@@ -115,13 +115,17 @@ export default function TraditionalFood() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white px-8 py-3">
-              <Search className="h-5 w-5 mr-2" />
-              Explore Dishes
+            <Button asChild size="lg" className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white px-8 py-3">
+              <Link to="/explore-dishes">
+                <Search className="h-5 w-5 mr-2" />
+                Explore Dishes
+              </Link>
             </Button>
-            <Button size="lg" variant="outline" className="border-orange-600 text-orange-600 hover:bg-orange-50 px-8 py-3">
-              <BookOpen className="h-5 w-5 mr-2" />
-              Read Stories
+            <Button asChild size="lg" variant="outline" className="border-orange-600 text-orange-600 hover:bg-orange-50 px-8 py-3">
+              <Link to="/food-stories">
+                <BookOpen className="h-5 w-5 mr-2" />
+                Read Stories
+              </Link>
             </Button>
           </div>
         </div>
@@ -219,7 +223,7 @@ export default function TraditionalFood() {
             {foodRegions.map((region) => (
               <Link
                 key={region.name}
-                to={`/traditional-food/regions/${region.name.toLowerCase()}`}
+                to={`/food-regions/${region.name.toLowerCase().replace(' ', '-')}`}
                 className="group"
               >
                 <Card className="text-center hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
@@ -241,7 +245,7 @@ export default function TraditionalFood() {
           
           <div className="text-center mt-8">
             <Button asChild size="lg" variant="outline">
-              <Link to="/traditional-food/regions">
+              <Link to="/food-regions">
                 <Filter className="h-5 w-5 mr-2" />
                 View All Regions
               </Link>

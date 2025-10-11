@@ -94,7 +94,7 @@ export function CartoonEgyptMap({
 
   return (
     <div className="relative h-96 w-full rounded-xl border overflow-hidden bg-gradient-to-br from-amber-100 to-orange-100">
-      <img src="/MAP/ee.png" className="absolute inset-0 h-full w-full object-cover" alt="Stylized Map of Egypt" />
+      <img src="/new-egypt-map.jpg" className="absolute inset-0 h-full w-full object-cover" alt="Map of Egypt" />
 
       {availableGovs.map((gov) => {
         const center = GOV_CENTROIDS.find((c) => c.gov === gov);

@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { WelcomePopup } from "@/components/WelcomePopup";
 import { 
   MapPin, 
   Calendar, 
@@ -23,10 +24,10 @@ import {
 } from "lucide-react";
 
 const heroImages = [
-  "/placeholder.svg", // Pyramids
-  "/placeholder.svg", // Luxor Temple
-  "/placeholder.svg", // Red Sea
-  "/placeholder.svg"  // Khan El Khalili
+  "/Hero_section.jpg", // Hero section image
+  "/Hero_section.jpg", // Hero section image
+  "/Hero_section.jpg", // Hero section image
+  "/Hero_section.jpg"  // Hero section image
 ];
 
 const features = [
@@ -114,20 +115,39 @@ const stats = [
 export default function IndexPage() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
+  const [showWelcomePopup, setShowWelcomePopup] = useState(false);
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 300], [0, -50]);
   const y2 = useTransform(scrollY, [0, 300], [0, -100]);
 
   useEffect(() => {
     setIsVisible(true);
+    
+    // Check if user has seen the welcome popup before
+    const hasSeenWelcome = localStorage.getItem('hasSeenWelcome');
+    if (!hasSeenWelcome) {
+      setTimeout(() => {
+        setShowWelcomePopup(true);
+      }, 1000); // Show popup after 1 second
+    }
+    
     const interval = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
     }, 4000);
     return () => clearInterval(interval);
   }, []);
 
+  const handleCloseWelcomePopup = () => {
+    setShowWelcomePopup(false);
+    localStorage.setItem('hasSeenWelcome', 'true');
+  };
+
   return (
     <div className="min-h-screen overflow-hidden">
+      <WelcomePopup 
+        isOpen={showWelcomePopup} 
+        onClose={handleCloseWelcomePopup} 
+      />
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         {/* Background Images with Parallax */}
@@ -244,27 +264,135 @@ export default function IndexPage() {
         </motion.div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-20 bg-gradient-to-r from-[#004A58]/10 to-[#004A58]/20">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <motion.div
-                key={index}
-                className="text-center"
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-              >
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-[#FFC211] to-[#2E2F2D] rounded-full mb-4">
-                  <stat.icon className="h-8 w-8 text-white" />
-                </div>
-                <div className="text-3xl md:text-4xl font-bold text-white mb-2">{stat.number}</div>
-                <div className="text-white/80">{stat.label}</div>
-              </motion.div>
-            ))}
+      {/* Historical Timeline Section */}
+      <section className="py-20 bg-gradient-to-b from-black via-amber-900/20 to-black relative overflow-hidden">
+        <div className="container mx-auto px-4 relative z-10">
+          <motion.div
+            className="text-center mb-20"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <Badge className="mb-6 bg-gradient-to-r from-yellow-600 to-orange-600 text-white px-8 py-4 text-lg font-bold border-0">
+              <Sparkles className="h-6 w-6 mr-3 animate-pulse" />
+              Journey Through 5,000 Years
+            </Badge>
+            <h2 className="text-5xl md:text-7xl font-bold text-transparent bg-gradient-to-r from-yellow-400 via-orange-400 to-red-400 bg-clip-text mb-8 leading-tight">
+              The Eternal Timeline
+              <span className="block text-4xl md:text-5xl mt-4">of Ancient Egypt</span>
+            </h2>
+            <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
+              Walk through the sands of time and witness the rise of the greatest civilization in human history
+            </p>
+          </motion.div>
+
+          {/* Interactive Timeline */}
+          <div className="relative max-w-6xl mx-auto">
+            {/* Central Timeline Line */}
+            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-yellow-400 via-orange-500 to-red-600 rounded-full" />
+            
+            {/* Timeline Events */}
+            <div className="space-y-32">
+              {[
+                {
+                  year: "3100 BCE",
+                  title: "The Dawn of Pharaohs",
+                  description: "King Menes unites Upper and Lower Egypt, establishing the first dynasty and beginning 3,000 years of pharaonic rule.",
+                  icon: "👑",
+                  side: "left",
+                  color: "from-yellow-500 to-orange-500"
+                },
+                {
+                  year: "2580 BCE",
+                  title: "The Great Pyramid Rises",
+                  description: "Pharaoh Khufu commands the construction of the Great Pyramid at Giza. Standing 146 meters tall, it remains the last surviving wonder.",
+                  icon: "🏛️",
+                  side: "right",
+                  color: "from-orange-500 to-red-500"
+                },
+                {
+                  year: "1323 BCE",
+                  title: "The Boy King's Treasure",
+                  description: "Young pharaoh Tutankhamun dies at 19, but his intact tomb reveals the incredible wealth and artistry of ancient Egypt.",
+                  icon: "💎",
+                  side: "left",
+                  color: "from-red-500 to-pink-500"
+                },
+                {
+                  year: "Today",
+                  title: "Living Heritage",
+                  description: "The ancient wisdom lives on. Modern technology meets timeless wonders as you embark on your own Egyptian adventure.",
+                  icon: "🌟",
+                  side: "right",
+                  color: "from-pink-500 to-purple-500"
+                }
+              ].map((event, index) => (
+                <motion.div
+                  key={index}
+                  className={`flex items-center ${event.side === 'left' ? 'flex-row' : 'flex-row-reverse'}`}
+                  initial={{ opacity: 0, x: event.side === 'left' ? -100 : 100 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.8, delay: index * 0.2 }}
+                  viewport={{ once: true }}
+                >
+                  {/* Content Card */}
+                  <div className={`w-5/12 ${event.side === 'left' ? 'pr-8' : 'pl-8'}`}>
+                    <motion.div
+                      className="bg-gradient-to-br from-black/80 to-black/60 backdrop-blur-sm rounded-3xl p-8 border border-yellow-500/30 hover:border-yellow-400/60 transition-all duration-500 group"
+                      whileHover={{ scale: 1.02, y: -5 }}
+                    >
+                      <div className={`flex items-center gap-4 mb-6 ${event.side === 'right' ? 'flex-row-reverse' : ''}`}>
+                        <div className={`w-16 h-16 rounded-full bg-gradient-to-r ${event.color} flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-300`}>
+                          {event.icon}
+                        </div>
+                        <div className={event.side === 'right' ? 'text-right' : ''}>
+                          <div className="text-yellow-400 text-xl font-bold tracking-wider">{event.year}</div>
+                        </div>
+                      </div>
+                      
+                      <h3 className={`text-3xl font-bold text-white mb-4 ${event.side === 'right' ? 'text-right' : ''}`}>
+                        {event.title}
+                      </h3>
+                      
+                      <p className={`text-gray-300 leading-relaxed ${event.side === 'right' ? 'text-right' : ''}`}>
+                        {event.description}
+                      </p>
+                    </motion.div>
+                  </div>
+                  
+                  {/* Timeline Node */}
+                  <div className="w-2/12 flex justify-center">
+                    <motion.div
+                      className={`w-6 h-6 rounded-full bg-gradient-to-r ${event.color} border-4 border-black shadow-lg`}
+                      whileHover={{ scale: 1.5 }}
+                      transition={{ type: "spring", stiffness: 300 }}
+                    />
+                  </div>
+                  
+                  {/* Empty Space */}
+                  <div className="w-5/12" />
+                </motion.div>
+              ))}
+            </div>
           </div>
+          
+          {/* Ancient Quote */}
+          <motion.div
+            className="text-center mt-20 max-w-5xl mx-auto"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            viewport={{ once: true }}
+          >
+            <div className="bg-gradient-to-r from-black/60 to-black/40 backdrop-blur-sm rounded-3xl p-12 border border-yellow-500/20">
+              <div className="text-8xl text-yellow-400/40 mb-6 font-serif">"</div>
+              <p className="text-3xl md:text-4xl font-light text-yellow-100 italic leading-relaxed mb-6">
+                Egypt is the gift of the Nile, where gods walked among mortals and eternity was carved in stone
+              </p>
+              <div className="text-yellow-400 font-bold text-xl">— Herodotus, Father of History</div>
+            </div>
+          </motion.div>
         </div>
       </section>
 

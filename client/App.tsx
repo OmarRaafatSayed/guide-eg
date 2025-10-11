@@ -19,6 +19,12 @@ import ProfilePage from "./pages/Profile";
 import TraditionalFoodPage from "./pages/TraditionalFood";
 import TraditionalFoodRegionsPage from "./pages/TraditionalFoodRegions";
 import TraditionalFoodStoriesPage from "./pages/TraditionalFoodStories";
+import ExploreDishesPage from "./pages/ExploreDishes";
+import FoodStoriesPage from "./pages/FoodStories";
+import RecipeDetailPage from "./pages/RecipeDetail";
+import DishStoryPage from "./pages/DishStory";
+import FoodRegionsPage from "./pages/FoodRegions";
+import RestaurantDetailPage from "./pages/RestaurantDetail";
 import GreenTourismPage from "./pages/GreenTourism";
 import GreenTourismPlacesPage from "./pages/GreenTourismPlaces";
 import GreenTourismPlaceDetailPage from "./pages/GreenTourismPlaceDetail";
@@ -48,6 +54,11 @@ const App = () => (
               <Route path="/planner" element={<PlannerPage />} />
               <Route path="/feed" element={<FeedPage />} />
               <Route path="/marketplace" element={<MarketplacePage />} />
+              <Route path="/marketplace/category/:categoryId" element={<MarketplacePage />} />
+              <Route path="/marketplace/products" element={<MarketplacePage />} />
+              <Route path="/marketplace/seller/:sellerId" element={<MarketplacePage />} />
+              <Route path="/marketplace/seller/register" element={<MarketplacePage />} />
+              <Route path="/marketplace/about" element={<MarketplacePage />} />
               <Route path="/marketplace/product/:id" element={<ProductDetailPage />} />
               <Route path="/marketplace/location/:id" element={<LocationDetailPage />} />
               <Route path="/traditional-food" element={<TraditionalFoodPage />} />
@@ -55,6 +66,13 @@ const App = () => (
               <Route path="/traditional-food/regions/:region" element={<TraditionalFoodRegionsPage />} />
               <Route path="/traditional-food/stories" element={<TraditionalFoodStoriesPage />} />
               <Route path="/traditional-food/stories/:id" element={<TraditionalFoodStoriesPage />} />
+              <Route path="/explore-dishes" element={<ExploreDishesPage />} />
+              <Route path="/food-stories" element={<FoodStoriesPage />} />
+              <Route path="/recipe/:id" element={<RecipeDetailPage />} />
+              <Route path="/dish-story/:id" element={<DishStoryPage />} />
+              <Route path="/food-regions" element={<FoodRegionsPage />} />
+              <Route path="/food-regions/:region" element={<FoodRegionsPage />} />
+              <Route path="/restaurant/:id" element={<RestaurantDetailPage />} />
               <Route path="/green-tourism" element={<GreenTourismPage />} />
               <Route path="/green-tourism/places" element={<GreenTourismPlacesPage />} />
               <Route path="/green-tourism/places/:category" element={<GreenTourismPlacesPage />} />
