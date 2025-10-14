@@ -1,0 +1,360 @@
+/* Feed Page Enhancements */
+
+/* Global Mobile Optimizations */
+@media (max-width: 1024px) {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  * {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Hide scrollbar but keep functionality */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Glass morphism effect */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Gradient text animation */
+.gradient-text-animate {
+  background: linear-gradient(-45deg, #004A58, #006B7A, #004A58, #006B7A);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Floating animation for badges */
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Pulse animation for notifications */
+.pulse-notification {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Custom shadow effects */
+.shadow-glow {
+  box-shadow: 0 0 20px rgba(0, 107, 122, 0.3);
+}
+
+.shadow-glow-hover:hover {
+  box-shadow: 0 0 30px rgba(0, 107, 122, 0.4);
+  transition: box-shadow 0.3s ease;
+}
+
+/* Responsive Breakpoints System */
+
+/* Mobile Extra Small (320px - 374px) */
+@media (max-width: 374px) {
+  .container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  
+  .text-responsive {
+    font-size: 0.75rem;
+  }
+}
+
+/* Mobile Standard (375px - 767px) */
+@media (max-width: 767px) {
+  /* Touch targets */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Safe area support */
+  .safe-area-inset-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-area-inset-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  /* Mobile optimizations */
+  .mobile-spacing {
+    padding: 0.75rem;
+  }
+  
+  .mobile-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  
+  /* Mobile navigation */
+  .mobile-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+  }
+  
+  .mobile-nav-item {
+    min-width: 60px;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.125rem;
+  }
+  
+  /* Central FAB styling */
+  .mobile-fab {
+    position: relative;
+    margin-top: -1.5rem;
+    box-shadow: 0 8px 32px rgba(0, 107, 122, 0.4), 0 0 0 4px white;
+  }
+}
+
+/* Tablet Portrait (768px - 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+  /* Two-column friendly layouts */
+  .tablet-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  
+  /* Larger touch targets for tablets */
+  .tablet-touch {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  
+  /* Tablet spacing */
+  .tablet-spacing {
+    padding: 1.25rem;
+  }
+  
+  /* Tablet icon bar */
+  .tablet-icon-bar {
+    width: 4rem;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 40;
+  }
+  
+  .tablet-icon-item {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Tablet Landscape & Small Desktop (992px - 1199px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .container {
+    max-width: 960px;
+  }
+  
+  /* Contained layout */
+  .desktop-small-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+}
+
+/* Desktop Standard (1200px - 1439px) */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .container {
+    max-width: 1140px;
+  }
+  
+  /* Optimal reading width */
+  .content-max-width {
+    max-width: 65ch;
+  }
+}
+
+/* Desktop Large (1440px+) */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1320px;
+  }
+  
+  /* Full three-column layout */
+  .desktop-grid {
+    display: grid;
+    grid-template-columns: 288px 1fr 320px;
+    gap: 2rem;
+  }
+  
+  /* Enhanced spacing for large screens */
+  .desktop-large-spacing {
+    padding: 2rem;
+  }
+}
+
+/* Loading skeleton animation */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Improved focus states for accessibility */
+.focus-ring:focus {
+  outline: 2px solid #006B7A;
+  outline-offset: 2px;
+}
+
+/* Desktop Enhancements */
+@media (min-width: 1280px) {
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #006B7A;
+    border-radius: 3px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #004A58;
+  }
+  
+  /* Desktop sidebar */
+  .desktop-sidebar {
+    width: 18rem;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+  }
+  
+  /* Desktop main content */
+  .desktop-main {
+    margin-left: 18rem;
+  }
+  
+  /* Desktop right sidebar */
+  .desktop-right-sidebar {
+    width: 20rem;
+  }
+}
+
+/* Enhanced Animations */
+.fab-elevation {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fab-elevation:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 107, 122, 0.5);
+}
+
+/* Responsive Text Scaling */
+.text-scale-responsive {
+  font-size: clamp(0.875rem, 2.5vw, 1.125rem);
+}
+
+.heading-scale-responsive {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+/* High DPI Display Optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .high-dpi-image {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .auto-dark {
+    background-color: #1a1a1a;
+    color: #ffffff;
+  }
+}

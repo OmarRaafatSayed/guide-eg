@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { InteractiveMap } from "@/components/home/InteractiveMap";
-import { TripQuestionnaire } from "@/components/home/TripQuestionnaire";
+import { SimplifiedQuestionnaire } from "@/components/planner/SimplifiedQuestionnaire";
+import { POIDetailModal } from "@/components/map/POIDetailModal";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
+import { attractions } from "@/lib/egypt-data";
 
 interface SelectedItem {
   id: string;
@@ -17,24 +19,32 @@ interface SelectedItem {
 interface QuestionnaireAnswers {
   days: string;
   budget: string;
-  groupSize: string;
-  travelWith: string;
-  interests: string;
-  pace: string;
-  accommodation: string;
-  transportation: string;
-  dining: string;
-  specialRequests: string;
+  travelers: string;
 }
 
 export default function MapPage() {
   const navigate = useNavigate();
   const [showQuestionnaire, setShowQuestionnaire] = useState(false);
   const [selections, setSelections] = useState<SelectedItem[]>([]);
+  const [selectedPOI, setSelectedPOI] = useState<any>(null);
+  const [showPOIModal, setShowPOIModal] = useState(false);
 
   const handlePlanTrip = (selectedItems: SelectedItem[]) => {
     setSelections(selectedItems);
     setShowQuestionnaire(true);
+  };
+
+  const handlePOIClick = (poiId: string) => {
+    const poi = attractions.find(a => a.id === poiId);
+    if (poi) {
+      setSelectedPOI(poi);
+      setShowPOIModal(true);
+    }
+  };
+
+  const handleClosePOIModal = () => {
+    setShowPOIModal(false);
+    setSelectedPOI(null);
   };
 
   const handleQuestionnaireComplete = (answers: QuestionnaireAnswers) => {
@@ -64,7 +74,7 @@ export default function MapPage() {
               Click on governorate pins to discover attractions, then plan your perfect trip.
             </p>
           </div>
-          <InteractiveMap onPlanTrip={handlePlanTrip} />
+          <InteractiveMap onPlanTrip={handlePlanTrip} onPOIClick={handlePOIClick} />
         </div>
       ) : (
         <div>
@@ -84,12 +94,19 @@ export default function MapPage() {
               Answer a few questions to help us create your personalized itinerary.
             </p>
           </div>
-          <TripQuestionnaire 
+          <SimplifiedQuestionnaire 
             selections={selections}
             onComplete={handleQuestionnaireComplete}
           />
         </div>
       )}
+      
+      {/* POI Detail Modal */}
+      <POIDetailModal 
+        poi={selectedPOI}
+        isOpen={showPOIModal}
+        onClose={handleClosePOIModal}
+      />
     </section>
   );
 }

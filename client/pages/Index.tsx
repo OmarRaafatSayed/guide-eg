@@ -41,7 +41,7 @@ const features = [
   },
   {
     icon: Camera,
-    title: "Community",
+    title: "Groups",
     description: "Share your Egyptian adventures with fellow travelers",
     color: "from-purple-500 to-pink-500",
     link: "/feed",

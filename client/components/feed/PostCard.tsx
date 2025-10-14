@@ -50,31 +50,41 @@ export function PostCard({ post, onLike, onComment, onShare, onBookmark }: PostC
   const earnedBadges = post.badges?.map(badgeId => getBadgeById(badgeId)).filter(Boolean) || [];
 
   return (
-    <Card className="w-full max-w-md mx-auto bg-white border-0 shadow-sm">
+    <Card className="w-full bg-white/90 backdrop-blur-xl border-0 shadow-xl rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300">
       {/* Header */}
-      <div className="flex items-center justify-between p-4 pb-3">
-        <div className="flex items-center gap-3">
-          <Avatar className="h-8 w-8">
+      <div className="flex items-center justify-between p-6 pb-4">
+        <div className="flex items-center gap-4">
+          <Avatar className="h-12 w-12 ring-2 ring-[#006B7A]/20">
             <AvatarImage src={post.userAvatar} alt={post.username} />
-            <AvatarFallback>{post.userFullName.charAt(0)}</AvatarFallback>
+            <AvatarFallback className="bg-gradient-to-br from-[#006B7A] to-[#004A58] text-white font-semibold">
+              {post.userFullName.charAt(0)}
+            </AvatarFallback>
           </Avatar>
           <div className="flex flex-col">
-            <span className="text-sm font-semibold">{post.username}</span>
+            <div className="flex items-center gap-2">
+              <span className="text-base font-bold text-gray-900">{post.username}</span>
+              {earnedBadges.length > 0 && (
+                <div className="flex items-center gap-1">
+                  <Award className="h-4 w-4 text-yellow-500" />
+                  <span className="text-xs font-medium text-yellow-600">{earnedBadges.length}</span>
+                </div>
+              )}
+            </div>
             {post.location && (
-              <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                <MapPin className="h-3 w-3" />
-                {post.location.name}
+              <div className="flex items-center gap-1 text-sm text-gray-600">
+                <MapPin className="h-4 w-4 text-[#006B7A]" />
+                <span className="font-medium">{post.location.name}</span>
               </div>
             )}
           </div>
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
-              <MoreHorizontal className="h-4 w-4" />
+            <Button variant="ghost" size="sm" className="h-10 w-10 p-0 hover:bg-gray-100 rounded-full">
+              <MoreHorizontal className="h-5 w-5" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
+          <DropdownMenuContent align="end" className="rounded-xl shadow-xl">
             <DropdownMenuItem>Report</DropdownMenuItem>
             <DropdownMenuItem>Hide</DropdownMenuItem>
             <DropdownMenuItem>Copy link</DropdownMenuItem>
@@ -84,30 +94,37 @@ export function PostCard({ post, onLike, onComment, onShare, onBookmark }: PostC
 
       {/* Images */}
       {post.images.length > 0 && (
-        <div className="relative">
+        <div className="relative mx-6 mb-4 rounded-xl overflow-hidden">
           {post.images.length === 1 ? (
-            <img
+            <motion.img
               src={post.images[0]}
               alt="Post content"
-              className="w-full aspect-square object-cover"
+              className="w-full aspect-[4/3] object-cover cursor-pointer"
+              whileHover={{ scale: 1.02 }}
+              transition={{ duration: 0.3 }}
             />
           ) : (
-            <div className="grid grid-cols-2 gap-1">
+            <div className="grid grid-cols-2 gap-2">
               {post.images.slice(0, 4).map((image, index) => (
-                <div key={index} className="relative">
+                <motion.div 
+                  key={index} 
+                  className="relative overflow-hidden rounded-lg"
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.2 }}
+                >
                   <img
                     src={image}
                     alt={`Post content ${index + 1}`}
-                    className="w-full aspect-square object-cover"
+                    className="w-full aspect-square object-cover cursor-pointer"
                   />
                   {index === 3 && post.images.length > 4 && (
-                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-                      <span className="text-white font-semibold">
+                    <div className="absolute inset-0 bg-black/60 flex items-center justify-center backdrop-blur-sm">
+                      <span className="text-white font-bold text-lg">
                         +{post.images.length - 4}
                       </span>
                     </div>
                   )}
-                </div>
+                </motion.div>
               ))}
             </div>
           )}
@@ -115,73 +132,97 @@ export function PostCard({ post, onLike, onComment, onShare, onBookmark }: PostC
       )}
 
       {/* Actions */}
-      <div className="flex items-center justify-between p-4 pb-2">
-        <div className="flex items-center gap-4">
+      <div className="flex items-center justify-between px-6 pb-4">
+        <div className="flex items-center gap-6">
           <motion.button
             whileTap={{ scale: 0.9 }}
             onClick={handleLike}
-            className="flex items-center gap-1"
+            className="flex items-center gap-2 p-2 rounded-full hover:bg-red-50 transition-colors"
           >
             <motion.div
-              animate={isLiked ? { scale: [1, 1.2, 1] } : {}}
-              transition={{ duration: 0.3 }}
+              animate={isLiked ? { scale: [1, 1.3, 1] } : {}}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
             >
               <Heart
-                className={`h-6 w-6 ${
-                  isLiked ? "fill-red-500 text-red-500" : "text-gray-700"
+                className={`h-7 w-7 transition-colors ${
+                  isLiked ? "fill-red-500 text-red-500" : "text-gray-600 hover:text-red-500"
                 }`}
               />
             </motion.div>
+            <span className={`text-sm font-medium ${
+              isLiked ? "text-red-500" : "text-gray-600"
+            }`}>
+              {likesCount}
+            </span>
           </motion.button>
           
-          <button
+          <motion.button
+            whileTap={{ scale: 0.9 }}
             onClick={() => {
               setShowComments(!showComments);
               onComment(post.id);
             }}
-            className="flex items-center gap-1"
+            className="flex items-center gap-2 p-2 rounded-full hover:bg-blue-50 transition-colors"
           >
-            <MessageCircle className="h-6 w-6 text-gray-700" />
-          </button>
+            <MessageCircle className="h-7 w-7 text-gray-600 hover:text-blue-500 transition-colors" />
+            <span className="text-sm font-medium text-gray-600">{post.comments.length}</span>
+          </motion.button>
           
-          <button onClick={() => onShare(post.id)} className="flex items-center gap-1">
-            <Share className="h-6 w-6 text-gray-700" />
-          </button>
+          <motion.button 
+            whileTap={{ scale: 0.9 }}
+            onClick={() => onShare(post.id)} 
+            className="flex items-center gap-2 p-2 rounded-full hover:bg-green-50 transition-colors"
+          >
+            <Share className="h-7 w-7 text-gray-600 hover:text-green-500 transition-colors" />
+          </motion.button>
         </div>
         
-        <button onClick={handleBookmark}>
+        <motion.button 
+          whileTap={{ scale: 0.9 }}
+          onClick={handleBookmark}
+          className="p-2 rounded-full hover:bg-yellow-50 transition-colors"
+        >
           <Bookmark
-            className={`h-6 w-6 ${
-              isBookmarked ? "fill-gray-700 text-gray-700" : "text-gray-700"
+            className={`h-7 w-7 transition-colors ${
+              isBookmarked ? "fill-yellow-500 text-yellow-500" : "text-gray-600 hover:text-yellow-500"
             }`}
           />
-        </button>
-      </div>
-
-      {/* Likes count */}
-      <div className="px-4 pb-2">
-        <span className="text-sm font-semibold">{likesCount.toLocaleString()} likes</span>
+        </motion.button>
       </div>
 
       {/* Badges */}
       {earnedBadges.length > 0 && (
-        <div className="px-4 pb-2">
+        <div className="px-6 pb-4">
           <div className="flex items-center gap-2 flex-wrap">
-            <Award className="h-4 w-4 text-yellow-500" />
             {earnedBadges.map((badge) => (
-              <Badge key={badge.id} variant="secondary" className="text-xs">
-                {badge.icon} {badge.name}
-              </Badge>
+              <motion.div
+                key={badge.id}
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 500, damping: 30 }}
+              >
+                <Badge 
+                  className={`text-xs font-semibold px-3 py-1 rounded-full shadow-md ${
+                    badge.rarity === 'legendary' ? 'bg-gradient-to-r from-yellow-400 to-orange-500 text-white' :
+                    badge.rarity === 'epic' ? 'bg-gradient-to-r from-purple-400 to-pink-500 text-white' :
+                    badge.rarity === 'rare' ? 'bg-gradient-to-r from-blue-400 to-indigo-500 text-white' :
+                    'bg-gradient-to-r from-green-400 to-emerald-500 text-white'
+                  }`}
+                >
+                  <span className="mr-1">{badge.icon}</span>
+                  {badge.name}
+                </Badge>
+              </motion.div>
             ))}
           </div>
         </div>
       )}
 
       {/* Caption */}
-      <div className="px-4 pb-2">
-        <div className="text-sm">
-          <span className="font-semibold mr-2">{post.username}</span>
-          {post.content}
+      <div className="px-6 pb-4">
+        <div className="text-base leading-relaxed">
+          <span className="font-bold mr-2 text-gray-900">{post.username}</span>
+          <span className="text-gray-700">{post.content}</span>
         </div>
       </div>
 
@@ -236,8 +277,8 @@ export function PostCard({ post, onLike, onComment, onShare, onBookmark }: PostC
       )}
 
       {/* Timestamp */}
-      <div className="px-4 pb-4">
-        <span className="text-xs text-muted-foreground uppercase">
+      <div className="px-6 pb-6">
+        <span className="text-sm text-gray-500 font-medium">
           {formatTimeAgo(post.createdAt)}
         </span>
       </div>
